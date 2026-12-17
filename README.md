@@ -48,18 +48,19 @@ Excluded: sales tax/VAT, refunds, chargebacks, FX conversion, ad spend, shop sub
 Re-check each platform's published pricing before promoting the tool — the numbers are
 modelled from their published rates and can change.
 
-## Publish to GitHub Pages (when approved)
+## Live
 
-```bash
-mkdir -p webtool && cp index.html webtool/        # or push this folder as the repo root
-cd webtool && git init && git add index.html README.md
-git commit -m "2027 creator fee calculator"
-git remote add origin https://github.com/<user>/<repo>.git
-git push -u origin main
-```
+**https://ilove10866-a11y.github.io/Yeppae/** — GitHub Pages, repo `ilove10866-a11y/Yeppae`,
+`main` branch / root. Verified 2026-12-17: HTTP 200, `text/html`, 48,073 bytes,
+byte-identical to `index.html`. Public repo, no cost.
 
-Then: repository **Settings → Pages → Source: Deploy from a branch → `main` / root**.
-The tool appears at `https://<user>.github.io/<repo>/` about a minute later.
+To update the live tool, push to `main` of that repo; Pages redeploys in about a minute.
+
+## Still to do before promoting
+
+- Swap the two placeholder CTA links (`#gumroad-product-url`, `#bmac-url`) for the real
+  Gumroad product URL and Buy Me a Coffee page once they exist.
+- Re-check each platform's published fee rates (the `PLATFORMS` array) before driving traffic.
 
 ## Re-running the check
 

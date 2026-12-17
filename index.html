@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>2027 Creator Fee &amp; Net Profit Calculator — What You Actually Keep</title>
+<meta name="description" content="Free calculator that compares Gumroad, Buy Me a Coffee, Lemon Squeezy and Etsy digital fees. See your net take-home per sale, monthly profit, and the exact price you need to hit your income target.">
+<meta name="theme-color" content="#0a0b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 Creator Fee &amp; Net Profit Calculator">
+<meta property="og:description" content="Platform fees eat 10–45% of every digital sale. Enter your price and volume, and see what each platform actually pays you.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236d5efc'/%3E%3Cpath d='M20 44V20h8.5c5.6 0 9 2.9 9 7.4 0 4.6-3.4 7.5-9 7.5H27v9.1z' fill='white'/%3E%3Ccircle cx='44' cy='24' r='4' fill='%23ff7ac6'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"2027 Creator Fee & Net Profit Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare net take-home pay, platform fees and effective fee rates for Gumroad, Buy Me a Coffee, Lemon Squeezy and Etsy digital products."}
+</script>
+<style>
+  :root{
+    --bg:#f5f6fb;
+    --bg-2:#eef0f8;
+    --surface:#ffffff;
+    --surface-2:#f7f8fc;
+    --text:#0b1020;
+    --text-soft:#2a3350;
+    --muted:#5f6b85;
+    --line:rgba(13,20,40,.10);
+    --line-strong:rgba(13,20,40,.16);
+    --accent:#6d5efc;
+    --accent-2:#ff5fa2;
+    --good:#0f9f6e;
+    --bad:#dc2f52;
+    --shadow:0 1px 2px rgba(13,20,40,.05),0 18px 40px -22px rgba(13,20,40,.35);
+    --shadow-sm:0 1px 2px rgba(13,20,40,.05),0 8px 20px -14px rgba(13,20,40,.4);
+    --bar-bg:rgba(13,20,40,.07);
+    --radius:18px;
+  }
+  html[data-theme="dark"]{
+    --bg:#08090f;
+    --bg-2:#0d0f18;
+    --surface:#12141f;
+    --surface-2:#171a27;
+    --text:#f2f4fb;
+    --text-soft:#d7dcea;
+    --muted:#98a2ba;
+    --line:rgba(255,255,255,.09);
+    --line-strong:rgba(255,255,255,.18);
+    --accent:#8b7cff;
+    --accent-2:#ff7ab8;
+    --good:#3ddc97;
+    --bad:#ff6b86;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 24px 60px -30px rgba(0,0,0,.9);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4),0 10px 26px -18px rgba(0,0,0,.9);
+    --bar-bg:rgba(255,255,255,.08);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .orb{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(52vw 46vw at 12% -6%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+      radial-gradient(46vw 40vw at 92% 4%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 72%),
+      radial-gradient(60vw 50vw at 50% 108%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
+    opacity:.9;
+  }
+  html[data-theme="dark"] .orb{opacity:.75}
+  .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,28px)}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:saturate(160%) blur(14px);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);
+    background:color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:700;letter-spacing:-.02em}
+  .brand .mark{width:30px;height:30px;flex:none;border-radius:9px;background:linear-gradient(140deg,var(--accent),var(--accent-2));display:grid;place-items:center;box-shadow:0 6px 16px -8px var(--accent)}
+  .brand .mark svg{width:17px;height:17px;display:block}
+  .brand small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);letter-spacing:.01em;line-height:1.2}
+  .brand span.bn{display:block;line-height:1.15}
+  .iconbtn{
+    display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px;
+    border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);
+    color:var(--text);font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    transition:background .18s ease,border-color .18s ease,transform .18s ease;
+  }
+  .iconbtn:hover{background:var(--surface-2);border-color:var(--accent)}
+  .iconbtn:active{transform:translateY(1px)}
+  .iconbtn svg{width:15px;height:15px}
+  .iconbtn .icmode{display:none}
+  html[data-mode="auto"] .iconbtn .icmode[data-m="auto"],
+  html[data-mode="light"] .iconbtn .icmode[data-m="light"],
+  html[data-mode="dark"] .iconbtn .icmode[data-m="dark"]{display:block}
+  .iconbtn .lbl{display:inline}
+  @media (max-width:520px){ .iconbtn .lbl{display:none} .iconbtn{width:38px;padding:0;justify-content:center} }
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(38px,7vw,70px) 0 26px;text-align:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;
+    padding:6px 13px;border-radius:999px;border:1px solid var(--line-strong);
+    background:color-mix(in srgb, var(--surface) 80%, transparent);
+    font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  }
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 22%,transparent);display:inline-block}
+  h1{
+    margin:0 auto;max-width:20ch;
+    font-size:clamp(31px,5.6vw,58px);line-height:1.05;letter-spacing:-.035em;font-weight:800;
+    background:linear-gradient(180deg,var(--text) 30%,color-mix(in srgb,var(--text) 62%,var(--accent)));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{margin:18px auto 0;max-width:60ch;color:var(--muted);font-size:clamp(15px,1.9vw,18px);line-height:1.6}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:22px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+  .hero-tags li{display:flex;align-items:center;gap:7px}
+  .hero-tags svg{width:13px;height:13px;color:var(--good)}
+
+  /* ---------- generic card ---------- */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+  /* ---------- inputs ---------- */
+  .inputs{padding:clamp(18px,3vw,26px);margin-top:clamp(26px,4vw,38px)}
+  .inputs-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+  .inputs h2{margin:0;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .reset{
+    border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600;
+    cursor:pointer;padding:6px 2px;border-bottom:1px dashed var(--line-strong);
+  }
+  .reset:hover{color:var(--accent);border-color:var(--accent)}
+  .fields{display:grid;gap:22px 26px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:820px){ .fields{grid-template-columns:1fr} }
+  .field label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:650;color:var(--text-soft);margin-bottom:8px}
+  .field label em{font-style:normal;font-weight:500;color:var(--muted);font-size:12px}
+  .ibox{
+    display:flex;align-items:center;gap:2px;padding:0 14px;height:54px;
+    border:1px solid var(--line-strong);border-radius:13px;background:var(--surface-2);
+    transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .ibox:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent);background:var(--surface)}
+  .ibox .pre{color:var(--muted);font-weight:650;font-size:17px}
+  .ibox input{
+    width:100%;min-width:0;border:0;background:none;outline:none;color:var(--text);
+    font:inherit;font-size:21px;font-weight:700;letter-spacing:-.02em;padding:0 4px;
+    font-variant-numeric:tabular-nums;
+  }
+  .ibox input::-webkit-outer-spin-button,.ibox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .ibox input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  .slider{
+    -webkit-appearance:none;appearance:none;width:100%;height:22px;margin:8px 0 0;background:transparent;cursor:pointer;display:block;
+  }
+  .slider::-webkit-slider-runnable-track{height:5px;border-radius:999px;background:var(--bar-bg)}
+  .slider::-moz-range-track{height:5px;border-radius:999px;background:var(--bar-bg)}
+  .slider::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:16px;height:16px;margin-top:-5.5px;border-radius:50%;
+    background:var(--surface);border:2.5px solid var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.2);
+  }
+  .slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--surface);border:2.5px solid var(--accent)}
+  .presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .presets button{
+    border:1px solid var(--line);background:var(--surface-2);color:var(--muted);
+    font:inherit;font-size:12px;font-weight:650;padding:5px 10px;border-radius:999px;cursor:pointer;
+    transition:all .16s ease;
+  }
+  .presets button:hover{color:var(--text);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+  .hint{margin:7px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
+
+  /* ---------- kpis ---------- */
+  .kpis{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}
+  @media (max-width:900px){ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:360px){ .kpis{grid-template-columns:1fr} }
+  .kpi{padding:18px 18px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+  .kpi .lab{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .kpi .val{font-size:clamp(23px,3.2vw,29px);font-weight:800;letter-spacing:-.03em;margin-top:7px;font-variant-numeric:tabular-nums;line-height:1.15}
+  .kpi .sub{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4;min-height:1.2em}
+  .kpi.hl{border-color:color-mix(in srgb,var(--good) 40%,var(--line));background:linear-gradient(170deg,color-mix(in srgb,var(--good) 9%,var(--surface)),var(--surface))}
+  .kpi.hl .val{color:var(--good)}
+  .kpi .val.isneg{color:var(--bad)}
+
+  /* ---------- verdict ---------- */
+  .verdict{
+    display:flex;align-items:flex-start;gap:12px;margin-top:14px;padding:15px 17px;border-radius:14px;
+    background:color-mix(in srgb,var(--accent) 8%,var(--surface));
+    border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));
+    font-size:14px;color:var(--text-soft);line-height:1.55;
+  }
+  .verdict svg{width:17px;height:17px;flex:none;margin-top:2px;color:var(--accent)}
+  .verdict b{color:var(--text);font-weight:700}
+  .verdict .warn{color:var(--bad);font-weight:700}
+
+  /* ---------- comparison ---------- */
+  .section-head{margin:clamp(34px,5vw,52px) 0 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .section-head h2{margin:0;font-size:clamp(21px,3vw,27px);letter-spacing:-.025em;font-weight:800}
+  .section-head p{margin:6px 0 0;color:var(--muted);font-size:14px;max-width:52ch}
+  .legend{display:flex;gap:16px;font-size:12px;color:var(--muted);align-items:center;white-space:nowrap}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .legend i{width:11px;height:11px;border-radius:4px;display:inline-block}
+  .legend .ln{width:22px;height:9px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+  .legend .lf{width:22px;height:9px;border-radius:3px;background:repeating-linear-gradient(135deg,var(--line-strong) 0 3px,transparent 3px 6px);border:1px solid var(--line)}
+
+  .rows{display:grid;gap:12px}
+  .row{
+    position:relative;padding:18px clamp(16px,2.4vw,22px);border-radius:16px;
+    background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+    transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+  }
+  .row:hover{transform:translateY(-1px);border-color:var(--line-strong)}
+  .row::after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--c);opacity:.85}
+  .row.is-best{border-color:color-mix(in srgb,var(--c) 50%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 26%,transparent),0 18px 40px -26px color-mix(in srgb,var(--c) 70%,transparent)}
+  .row-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .who{display:flex;gap:12px;align-items:flex-start;min-width:0}
+  .rank{
+    flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+    background:color-mix(in srgb,var(--c) 16%,var(--surface));color:var(--text);
+    font-size:12.5px;font-weight:800;border:1px solid color-mix(in srgb,var(--c) 34%,transparent);
+    font-variant-numeric:tabular-nums;
+  }
+  .pname{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:750;font-size:16px;letter-spacing:-.015em;line-height:1.3}
+  .pname .tag{font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 15%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 32%,transparent);color:color-mix(in srgb,var(--c) 70%,var(--text))}
+  .pname .win{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--good);color:#042417;border:1px solid color-mix(in srgb,var(--good) 60%,#000)}
+  .psub{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+  .money{text-align:right;flex:none}
+  .money .net{font-size:clamp(19px,2.4vw,23px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}
+  .money .netl{font-size:11.5px;color:var(--muted);margin-top:2px;letter-spacing:.02em}
+  .money .net.isneg{color:var(--bad)}
+  .bar{position:relative;height:11px;margin:16px 0 9px;border-radius:999px;overflow:hidden;background:var(--bar-bg);
+    background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--muted) 34%,transparent) 0 2px,transparent 2px 6px);}
+  .bar > i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff));transition:width .5s cubic-bezier(.2,.75,.2,1)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted);align-items:baseline}
+  .meta b{color:var(--text-soft);font-weight:700;font-variant-numeric:tabular-nums}
+  .meta .split{flex:1}
+  .meta .need{color:var(--text-soft);background:color-mix(in srgb,var(--c) 11%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 26%,transparent);padding:3px 9px;border-radius:999px;font-size:12px}
+  .meta .need b{color:color-mix(in srgb,var(--c) 60%,var(--text))}
+
+  @media (max-width:600px){
+    .row-top{flex-direction:column;gap:10px}
+    .money{text-align:left;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+    .money .netl{margin-top:0}
+    .meta{gap:5px 14px}
+    .legend{display:none}
+  }
+  @media (max-width:520px){ .meta .brk{display:none} }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    position:relative;overflow:hidden;margin:clamp(40px,6vw,64px) 0 0;padding:clamp(24px,4vw,40px);
+    border-radius:22px;color:#fff;
+    background:linear-gradient(135deg,#5b4bf0 0%,#7b3ff0 42%,#e0489a 100%);
+    box-shadow:0 30px 60px -30px rgba(91,75,240,.7);
+  }
+  .cta::before{content:"";position:absolute;inset:-40% -10% auto auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 62%);pointer-events:none}
+  .cta .kicker{margin:0 0 10px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+  .cta h2{margin:0;font-size:clamp(22px,3.4vw,32px);letter-spacing:-.03em;line-height:1.15;max-width:22ch;font-weight:800}
+  .cta p{margin:12px 0 0;max-width:56ch;color:rgba(255,255,255,.9);font-size:14.5px;line-height:1.6}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 20px;border-radius:12px;
+    font:inherit;font-size:14.5px;font-weight:750;text-decoration:none;cursor:pointer;border:1px solid transparent;
+    transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:#fff;color:#241a5e;box-shadow:0 12px 26px -14px rgba(0,0,0,.6)}
+  .btn-primary:hover{box-shadow:0 16px 32px -14px rgba(0,0,0,.7)}
+  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.34);backdrop-filter:blur(4px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.2)}
+  .btn svg{width:16px;height:16px}
+  .cta .fine{margin:16px 0 0;font-size:11.5px;color:rgba(255,255,255,.72);letter-spacing:.01em}
+
+  /* ---------- details / footer ---------- */
+  details.assum{margin-top:26px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:0}
+  details.assum summary{cursor:pointer;padding:15px 18px;font-weight:700;font-size:14px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  details.assum summary::-webkit-details-marker{display:none}
+  details.assum summary::after{content:"+";font-size:19px;color:var(--muted);font-weight:500;line-height:1}
+  details.assum[open] summary::after{content:"–"}
+  details.assum .body{padding:0 18px 18px;color:var(--muted);font-size:13.5px;line-height:1.65}
+  details.assum .body ul{margin:0;padding-left:18px}
+  details.assum .body li{margin:7px 0}
+  details.assum .body b{color:var(--text-soft)}
+  details.assum .body .formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12px;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:2px 6px;white-space:nowrap}
+  footer{margin:38px 0 44px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}
+  footer strong{color:var(--text-soft);font-weight:700}
+  footer a{color:inherit}
+  .noscript{margin:20px 0;padding:14px 16px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);font-size:14px}
+  :focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:6px}
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  }
+  @media print{ .topbar,.cta,.verdict,details.assum{display:none} body{background:#fff} }
+</style>
+</head>
+<body>
+<div class="orb" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V13"/><path d="M10 19V7"/><path d="M16 19v-4"/><path d="M22 19V4"/></svg>
+      </span>
+      <span class="bn">TakeHome<small>2027 creator fee calculator</small></span>
+    </a>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="Colour theme: auto. Switch theme.">
+      <svg class="icmode" data-m="auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" stroke-linecap="round"/><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor" stroke="none" opacity=".55"/></svg>
+      <svg class="icmode" data-m="light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+      <svg class="icmode" data-m="dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a7 7 0 0 0 11.1 11.1z"/></svg>
+      <span class="lbl" id="themeLbl">Auto</span>
+    </button>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+
+  <section class="hero">
+    <p class="eyebrow"><i aria-hidden="true"></i>Free tool · built for 2027 pricing</p>
+    <h1>2027 Creator Fee &amp; Net Profit Calculator</h1>
+    <p class="lede">Platform fees quietly take 10–45% of every digital sale. Put in your price and your volume, and see exactly what lands in your account — on Gumroad, Buy Me a Coffee, Lemon Squeezy and Etsy.</p>
+    <ul class="hero-tags">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>No signup</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Nothing stored</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Runs entirely in your browser</li>
+    </ul>
+  </section>
+
+  <section class="card inputs" aria-labelledby="inputsTitle">
+    <div class="inputs-head">
+      <h2 id="inputsTitle">Your numbers</h2>
+      <button class="reset" id="resetBtn" type="button">Reset to defaults</button>
+    </div>
+    <div class="fields">
+      <div class="field">
+        <label for="price">Product price <em>USD</em></label>
+        <div class="ibox">
+          <span class="pre" aria-hidden="true">$</span>
+          <input id="price" type="number" inputmode="decimal" min="0" max="500" step="0.01" value="9.99" aria-describedby="priceHint">
+        </div>
+        <input class="slider" id="priceRange" type="range" min="0" max="200" step="0.5" value="9.99" aria-label="Product price slider">
+        <div class="presets" role="group" aria-label="Quick prices">
+          <button type="button" data-price="4.99">$4.99</button>
+          <button type="button" data-price="9.99">$9.99</button>
+          <button type="button" data-price="19.99">$19.99</button>
+          <button type="button" data-price="29">$29</button>
+          <button type="button" data-price="49">$49</button>
+        </div>
+        <p class="hint" id="priceHint">What a buyer pays, before tax.</p>
+      </div>
+      <div class="field">
+        <label for="units">Expected monthly sales <em>units</em></label>
+        <div class="ibox">
+          <input id="units" type="number" inputmode="numeric" min="0" max="100000" step="1" value="120" aria-describedby="unitsHint">
+        </div>
+        <input class="slider" id="unitsRange" type="range" min="1" max="1000" step="1" value="120" aria-label="Monthly sales slider">
+        <p class="hint" id="unitsHint">Sales, downloads or memberships per month.</p>
+      </div>
+      <div class="field">
+        <label for="target">Target monthly net <em>USD</em></label>
+        <div class="ibox">
+          <span class="pre" aria-hidden="true">$</span>
+          <input id="target" type="number" inputmode="decimal" min="0" max="1000000" step="50" value="1000" aria-describedby="targetHint">
+        </div>
+        <input class="slider" id="targetRange" type="range" min="0" max="10000" step="50" value="1000" aria-label="Target profit slider">
+        <p class="hint" id="targetHint">What you want to take home after fees.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpis" aria-live="polite" aria-atomic="false">
+    <div class="kpi">
+      <div class="lab">Gross revenue</div>
+      <div class="val" id="kGross">$0</div>
+      <div class="sub" id="kGrossSub">—</div>
+    </div>
+    <div class="kpi hl">
+      <div class="lab">Net take-home</div>
+      <div class="val" id="kBest">$0</div>
+      <div class="sub" id="kBestSub">—</div>
+    </div>
+    <div class="kpi">
+      <div class="lab">Total fees</div>
+      <div class="val" id="kFees">$0</div>
+      <div class="sub" id="kFeesSub">—</div>
+    </div>
+    <div class="kpi">
+      <div class="lab">Price for target</div>
+      <div class="val" id="kPrice">—</div>
+      <div class="sub" id="kPriceSub">—</div>
+    </div>
+  </section>
+
+  <div class="verdict" id="verdict">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg>
+    <div id="verdictText">Loading your numbers…</div>
+  </div>
+
+  <section aria-labelledby="cmpTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="cmpTitle">Where the money goes</h2>
+        <p>Ranked by monthly take-home at your price and volume. The filled bar is what you keep; the hatched part is fees.</p>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="ln"></i>You keep</span>
+        <span><i class="lf"></i>Fees</span>
+      </div>
+    </div>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <section class="cta" aria-labelledby="ctaTitle">
+    <p class="kicker">The next step</p>
+    <h2 id="ctaTitle">Now put the numbers to work for a whole year</h2>
+    <p>This calculator tells you what platforms cost. The <b>2027 All-in-One Budget &amp; Savings Tracker</b> does the rest: 12 months of budget vs. actual, savings goals, debt payoff and a dashboard that updates itself. Excel + Google Sheets, built for side-hustle income.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="#gumroad-product-url" data-link="gumroad">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h4"/></svg>
+        Get the Tracker — $9.99
+      </a>
+      <a class="btn btn-ghost" href="#bmac-url" data-link="bmac">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h1.8a2.2 2.2 0 0 1 0 4.4H17"/><path d="M6 4.5c0 .8 1 1 1 1.8M10 4.5c0 .8 1 1 1 1.8"/></svg>
+        Support on Buy Me a Coffee
+      </a>
+    </div>
+    <p class="fine">Launch links go live soon — the buttons are wired and ready.</p>
+  </section>
+
+  <details class="assum">
+    <summary>How each fee is calculated (and what's left out)</summary>
+    <div class="body">
+      <ul>
+        <li><b>Gumroad · direct link</b> — <span class="formula">10% + $0.50 platform, plus 2.9% + $0.30 card processing</span> on each sale.</li>
+        <li><b>Gumroad · Discover</b> — <span class="formula">30% flat</span> of the sale price, processing included.</li>
+        <li><b>Buy Me a Coffee</b> — <span class="formula">5% platform, 2.9% + $0.30 card, 0.5% payout</span> on the balance you withdraw.</li>
+        <li><b>Lemon Squeezy</b> — <span class="formula">5% + $0.50</span> per sale, processing and tax handling included.</li>
+        <li><b>Etsy · digital</b> — <span class="formula">6.5% transaction, 3% + $0.25 payment, $0.20 listing</span> per sale.</li>
+        <li>Left out on purpose: sales tax and VAT, refunds, chargebacks, currency conversion, ad spend, and any subscription fee on your own store. Real take-home is usually a little lower than shown.</li>
+        <li>Extra charges not modelled: +1% for international cards and +0.5% for subscriptions on Buy Me a Coffee; +1.5% for international or PayPal payments and +0.5% for subscriptions on Lemon Squeezy.</li>
+        <li>Gumroad drops to <span class="formula">5% + $0.50</span> on direct sales once you pass $20,000 in paid sales in a calendar month — the bars show the standard 10% + $0.50.</li>
+        <li>Rates reviewed 17 December 2026 against each platform's published fee pages. Platforms can change them at any time — confirm current fees before you launch or reprice.</li>
+      </ul>
+    </div>
+  </details>
+
+  <footer>
+    <p><strong>TakeHome</strong> · a free tool from the 2027 Creator Toolkit.<br>
+    Your numbers never leave this page — everything is calculated in your browser.</p>
+  </footer>
+</div>
+
+<noscript><div class="wrap"><p class="noscript">This calculator needs JavaScript to run the numbers. Enable it and reload the page.</p></div></noscript>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- fee model ---------------- */
+  // Every platform returns the fee parts of a single sale at a given price.
+  // platform = marketplace cut, processing = card/PSP cut, other = payout or listing fees.
+  var PLATFORMS = [
+    {
+      id: "gumroad-direct",
+      name: "Gumroad",
+      tag: "Direct link",
+      note: "You send buyers from your own email list or socials.",
+      color: "#f472b6",
+      fees: function (p) {
+        return { platform: p * 0.10 + 0.50, processing: p * 0.029 + 0.30, other: 0, otherLabel: "" };
+      }
+    },
+    {
+      id: "gumroad-discover",
+      name: "Gumroad",
+      tag: "Discover",
+      note: "Buyers find you inside Gumroad's own marketplace.",
+      color: "#fb7185",
+      fees: function (p) {
+        return { platform: p * 0.30, processing: 0, other: 0, otherLabel: "" };
+      }
+    },
+    {
+      id: "bmac",
+      name: "Buy Me a Coffee",
+      tag: "Tips & members",
+      note: "One-off support and recurring memberships.",
+      color: "#fbbf24",
+      fees: function (p) {
+        var platform = p * 0.05;
+        var processing = p * 0.029 + 0.30;
+        var balance = Math.max(0, p - platform - processing);
+        return { platform: platform, processing: processing, other: balance * 0.005, otherLabel: "payout" };
+      }
+    },
+    {
+      id: "lemon",
+      name: "Lemon Squeezy",
+      tag: "Merchant of record",
+      note: "Handles VAT and sales tax in every country for you.",
+      color: "#a3e635",
+      fees: function (p) {
+        return { platform: p * 0.05 + 0.50, processing: 0, other: 0, otherLabel: "" };
+      }
+    },
+    {
+      id: "etsy",
+      name: "Etsy",
+      tag: "Digital downloads",
+      note: "Marketplace traffic, but every sale also pays a listing fee.",
+      color: "#60a5fa",
+      fees: function (p) {
+        return { platform: p * 0.065, processing: p * 0.03 + 0.25, other: 0.20, otherLabel: "listing" };
+      }
+    }
+  ];
+
+  var fmtMoney = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var fmtRound = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+  var fmtInt = new Intl.NumberFormat("en-US");
+  var fmtPct = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+  function money(v) {
+    // small negatives that are really zero
+    if (Math.abs(v) < 0.005) v = 0;
+    return fmtMoney.format(v);
+  }
+  function money0(v) {
+    if (Math.abs(v) < 0.5) v = 0;
+    return fmtRound.format(v);
+  }
+  function pct(v) {
+    if (!isFinite(v)) return "—";
+    return fmtPct.format(v) + "%";
+  }
+
+  // Net for one sale. Kept separate so the target solver uses the exact same maths.
+  function netPerSale(platform, price) {
+    var f = platform.fees(price);
+    return price - (f.platform + f.processing + f.other);
+  }
+
+  // Price at which `units` sales per month net exactly `target`.
+  // Every model above is linear in price, so two evaluations give the exact slope.
+  function priceForTarget(platform, target, units) {
+    if (!(units > 0) || !(target > 0)) return null;
+    var n0 = netPerSale(platform, 0);
+    var n1 = netPerSale(platform, 1);
+    var slope = n1 - n0;
+    if (!(slope > 0.05)) return null; // price barely moves take-home (flat listing fees etc.)
+    var p = (target / units - n0) / slope;
+    if (!isFinite(p) || p <= 0) return null;
+    return Math.ceil(p * 100) / 100; // round up a cent so the target is actually met
+  }
+
+  function unitsForTarget(platform, price, target) {
+    var n = netPerSale(platform, price);
+    if (!(target > 0) || !(n > 0)) return null;
+    return Math.ceil(target / n);
+  }
+
+  /* ---------------- state ---------------- */
+  var DEFAULTS = { price: 9.99, units: 120, target: 1000 };
+  var state = { price: DEFAULTS.price, units: DEFAULTS.units, target: DEFAULTS.target };
+
+  var el = {
+    price: document.getElementById("price"),
+    priceRange: document.getElementById("priceRange"),
+    units: document.getElementById("units"),
+    unitsRange: document.getElementById("unitsRange"),
+    target: document.getElementById("target"),
+    targetRange: document.getElementById("targetRange"),
+    kGross: document.getElementById("kGross"),
+    kGrossSub: document.getElementById("kGrossSub"),
+    kBest: document.getElementById("kBest"),
+    kBestSub: document.getElementById("kBestSub"),
+    kFees: document.getElementById("kFees"),
+    kFeesSub: document.getElementById("kFeesSub"),
+    kPrice: document.getElementById("kPrice"),
+    kPriceSub: document.getElementById("kPriceSub"),
+    verdictText: document.getElementById("verdictText"),
+    rows: document.getElementById("rows"),
+    themeBtn: document.getElementById("themeBtn"),
+    themeLbl: document.getElementById("themeLbl"),
+    resetBtn: document.getElementById("resetBtn")
+  };
+
+  /* ---------------- build rows once ---------------- */
+  var rowRefs = [];
+  var rowById = {};
+  (function buildRows() {
+    var frag = document.createDocumentFragment();
+    PLATFORMS.forEach(function (p) {
+      var row = document.createElement("article");
+      row.className = "row";
+      row.style.setProperty("--c", p.color);
+      row.setAttribute("aria-label", p.name + " " + p.tag);
+
+      var top = document.createElement("div");
+      top.className = "row-top";
+
+      var who = document.createElement("div");
+      who.className = "who";
+
+      var rank = document.createElement("div");
+      rank.className = "rank";
+
+      var nameWrap = document.createElement("div");
+      var name = document.createElement("div");
+      name.className = "pname";
+      var nameText = document.createElement("span");
+      nameText.textContent = p.name;
+      var tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = p.tag;
+      var win = document.createElement("span");
+      win.className = "win";
+      win.textContent = "Best";
+      win.style.display = "none";
+      name.appendChild(nameText);
+      name.appendChild(tag);
+      name.appendChild(win);
+
+      var sub = document.createElement("div");
+      sub.className = "psub";
+      sub.textContent = p.note;
+
+      nameWrap.appendChild(name);
+      nameWrap.appendChild(sub);
+      who.appendChild(rank);
+      who.appendChild(nameWrap);
+
+      var cash = document.createElement("div");
+      cash.className = "money";
+      var net = document.createElement("div");
+      net.className = "net";
+      var netl = document.createElement("div");
+      netl.className = "netl";
+      netl.textContent = "net / month";
+      cash.appendChild(net);
+      cash.appendChild(netl);
+
+      top.appendChild(who);
+      top.appendChild(cash);
+
+      var bar = document.createElement("div");
+      bar.className = "bar";
+      var fill = document.createElement("i");
+      bar.appendChild(fill);
+
+      var meta = document.createElement("div");
+      meta.className = "meta";
+      var mPer = document.createElement("span");
+      var mFees = document.createElement("span");
+      var mRate = document.createElement("span");
+      var mBreak = document.createElement("span");
+      mBreak.className = "brk";
+      var spacer = document.createElement("span");
+      spacer.className = "split";
+      var mNeed = document.createElement("span");
+      mNeed.className = "need";
+      meta.appendChild(mPer);
+      meta.appendChild(mFees);
+      meta.appendChild(mRate);
+      meta.appendChild(mBreak);
+      meta.appendChild(spacer);
+      meta.appendChild(mNeed);
+
+      row.appendChild(top);
+      row.appendChild(bar);
+      row.appendChild(meta);
+      frag.appendChild(row);
+
+      var ref = {
+        platform: p, row: row, rank: rank, win: win, net: net, netl: netl, cash: cash,
+        fill: fill, per: mPer, fees: mFees, rate: mRate, brk: mBreak, need: mNeed
+      };
+      rowRefs.push(ref);
+      rowById[p.id] = ref;
+    });
+    el.rows.appendChild(frag);
+  })();
+
+  /* ---------------- calculation + render ---------------- */
+  function calculate() {
+    var price = state.price;
+    var units = state.units;
+    var target = state.target;
+    var gross = price * units;
+
+    var results = PLATFORMS.map(function (p) {
+      var f = p.fees(price);
+      var feePerSale = f.platform + f.processing + f.other;
+      var per = price - feePerSale;
+      var monthly = per * units;
+      var rate = gross > 0 ? (feePerSale * units) / gross * 100 : 0;
+      return {
+        platform: p, f: f, feePerSale: feePerSale, per: per,
+        monthly: monthly, rate: rate,
+        priceFor: priceForTarget(p, target, units),
+        unitsFor: unitsForTarget(p, price, target)
+      };
+    });
+
+    // rank: highest monthly net first, ties by lower fee rate
+    var ranked = results.slice().sort(function (a, b) {
+      if (Math.abs(b.monthly - a.monthly) > 0.005) return b.monthly - a.monthly;
+      return a.rate - b.rate;
+    });
+    ranked.forEach(function (r, i) { r.rank = i + 1; });
+
+    return { results: results, ranked: ranked, gross: gross, price: price, units: units, target: target };
+  }
+
+  function render() {
+    var d = calculate();
+    var best = d.ranked[0];
+    var price = d.price, units = d.units, target = d.target;
+
+    /* KPIs */
+    el.kGross.textContent = money0(d.gross);
+    el.kGrossSub.textContent = money(price) + " × " + fmtInt.format(units) + " sales";
+
+    el.kBest.textContent = money0(best.monthly);
+    el.kBest.classList.toggle("isneg", best.monthly < 0);
+    el.kBestSub.textContent = "on " + best.platform.name;
+
+    var feesTotal = (d.gross - best.monthly);
+    el.kFees.textContent = money0(Math.max(0, feesTotal));
+    el.kFees.classList.toggle("isneg", feesTotal < 0);
+    el.kFeesSub.textContent = pct(best.rate) + " of revenue · " + best.platform.name;
+
+    if (best.priceFor !== null) {
+      el.kPrice.textContent = money(best.priceFor);
+      el.kPriceSub.textContent = "on " + best.platform.name + " at " + fmtInt.format(units) + " sales/mo";
+    } else {
+      el.kPrice.textContent = "—";
+      el.kPriceSub.textContent = target > 0 ? "raise your price or volume" : "set a target to see this";
+    }
+
+    /* rows — kept in rank order so the list really is a ranking */
+    d.ranked.forEach(function (r) {
+      el.rows.appendChild(rowById[r.platform.id].row);
+    });
+
+    d.results.forEach(function (r) {
+      var ref = null;
+      for (var i = 0; i < rowRefs.length; i++) {
+        if (rowRefs[i].platform.id === r.platform.id) { ref = rowRefs[i]; break; }
+      }
+      if (!ref) return;
+
+      var isBest = r.rank === 1;
+      ref.row.classList.toggle("is-best", isBest);
+      ref.win.style.display = isBest ? "" : "none";
+      ref.rank.textContent = r.rank;
+
+      ref.net.textContent = money0(r.monthly);
+      ref.netl.textContent = "net / month · " + money(r.per) + " per sale";
+      ref.net.classList.toggle("isneg", r.monthly < 0);
+
+      var share = d.gross > 0 ? Math.max(0, Math.min(1, r.monthly / d.gross)) : 0;
+      ref.fill.style.width = (share * 100).toFixed(2) + "%";
+
+      ref.per.innerHTML = "You keep <b>" + money(r.per) + "</b> / sale";
+      ref.fees.innerHTML = "Fees <b>" + money(r.feePerSale) + "</b>";
+
+      var parts = ["platform " + money(r.f.platform)];
+      if (r.f.processing > 0.0001) parts.push("card " + money(r.f.processing));
+      if (r.f.other > 0.0001) parts.push((r.f.otherLabel || "other") + " " + money(r.f.other));
+      ref.brk.textContent = parts.join(" · ");
+      ref.brk.style.fontSize = "12px";
+      ref.brk.style.opacity = ".92";
+
+      ref.rate.innerHTML = "Effective <b>" + pct(r.rate) + "</b>";
+
+      if (r.priceFor !== null) {
+        ref.need.innerHTML = "Hits " + money0(target) + " at <b>" + money(r.priceFor) + "</b>";
+        ref.need.style.display = "";
+      } else if (r.unitsFor !== null) {
+        ref.need.innerHTML = "Needs <b>" + fmtInt.format(r.unitsFor) + "</b> sales";
+        ref.need.style.display = "";
+      } else {
+        ref.need.style.display = "none";
+      }
+      ref.row.setAttribute("aria-label",
+        r.platform.name + " " + r.platform.tag + ": " + money(r.monthly) + " net per month, " +
+        pct(r.rate) + " in fees.");
+    });
+
+    /* verdict */
+    var ok = best.monthly >= target && target > 0;
+    var diff = best.monthly - target;
+    var sentence;
+    if (target <= 0) {
+      sentence = "At <b>" + money(price) + "</b> × " + fmtInt.format(units) + " sales a month, <b>" +
+        best.platform.name + " (" + best.platform.tag.toLowerCase() + ")</b> keeps <b>" + money(best.monthly) +
+        "</b>. Set a target to see the price you would need.";
+    } else if (ok) {
+      sentence = "At <b>" + money(price) + "</b> × " + fmtInt.format(units) + " sales a month, <b>" +
+        best.platform.name + " (" + best.platform.tag.toLowerCase() + ")</b> nets <b>" + money(best.monthly) +
+        "</b> — <b>" + money(diff) + " above</b> your " + money0(target) + " target.";
+    } else {
+      var needUnits = best.unitsFor;
+      var extra = needUnits !== null ? needUnits - units : null;
+      sentence = "At <b>" + money(price) + "</b> × " + fmtInt.format(units) + " sales a month, <b>" +
+        best.platform.name + " (" + best.platform.tag.toLowerCase() + ")</b> nets <b>" + money(best.monthly) +
+        "</b> — <span class='warn'>" + money(Math.abs(diff)) + " short</span> of your " + money0(target) + " target.";
+      if (extra !== null && extra > 0) {
+        sentence += " About <b>" + fmtInt.format(needUnits) + " sales</b> (" + fmtInt.format(extra) +
+          " more a month) would clear it, or price at <b>" + (best.priceFor !== null ? money(best.priceFor) : "—") + "</b>.";
+      }
+    }
+    el.verdictText.innerHTML = sentence;
+  }
+
+  /* ---------------- inputs ---------------- */
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+  function readNumber(input, fallback) {
+    var raw = input.value.trim();
+    if (raw === "") return NaN;
+    var v = Number(raw);
+    return isFinite(v) ? v : fallback;
+  }
+
+  function setPrice(v, fromInput) {
+    state.price = clamp(isFinite(v) ? v : 0, 0, 500);
+    if (!fromInput) el.price.value = String(state.price);
+    el.priceRange.value = String(clamp(state.price, 0, 200));
+    render();
+  }
+  function setUnits(v, fromInput) {
+    state.units = clamp(Math.round(isFinite(v) ? v : 0), 0, 100000);
+    if (!fromInput) el.units.value = String(state.units);
+    el.unitsRange.value = String(clamp(state.units, 1, 1000));
+    render();
+  }
+  function setTarget(v, fromInput) {
+    state.target = clamp(isFinite(v) ? v : 0, 0, 1000000);
+    if (!fromInput) el.target.value = String(state.target);
+    el.targetRange.value = String(clamp(state.target, 0, 10000));
+    render();
+  }
+
+  el.price.addEventListener("input", function () {
+    var v = readNumber(el.price, NaN);
+    if (isNaN(v)) { state.price = 0; el.priceRange.value = "0"; render(); return; }
+    setPrice(v, true);
+  });
+  el.price.addEventListener("blur", function () { setPrice(state.price, false); });
+
+  el.units.addEventListener("input", function () {
+    var v = readNumber(el.units, NaN);
+    if (isNaN(v)) { state.units = 0; el.unitsRange.value = "1"; render(); return; }
+    setUnits(v, true);
+  });
+  el.units.addEventListener("blur", function () { setUnits(state.units, false); });
+
+  el.target.addEventListener("input", function () {
+    var v = readNumber(el.target, NaN);
+    if (isNaN(v)) { state.target = 0; el.targetRange.value = "0"; render(); return; }
+    setTarget(v, true);
+  });
+  el.target.addEventListener("blur", function () { setTarget(state.target, false); });
+
+  el.priceRange.addEventListener("input", function () { setPrice(Number(el.priceRange.value), false); });
+  el.unitsRange.addEventListener("input", function () { setUnits(Number(el.unitsRange.value), false); });
+  el.targetRange.addEventListener("input", function () { setTarget(Number(el.targetRange.value), false); });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".presets button"), function (b) {
+    b.addEventListener("click", function () {
+      setPrice(Number(b.getAttribute("data-price")), false);
+    });
+  });
+
+  el.resetBtn.addEventListener("click", function () {
+    setPrice(DEFAULTS.price, false);
+    setUnits(DEFAULTS.units, false);
+    setTarget(DEFAULTS.target, false);
+  });
+
+  /* ---------------- theme ---------------- */
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  var mode = "auto";
+  var MODES = ["auto", "light", "dark"];
+
+  function resolved(m) {
+    if (m === "light" || m === "dark") return m;
+    return mq && mq.matches ? "dark" : "light";
+  }
+  function applyTheme() {
+    var r = resolved(mode);
+    document.documentElement.setAttribute("data-theme", r);
+    document.documentElement.setAttribute("data-mode", mode);
+    el.themeLbl.textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
+    el.themeBtn.setAttribute("aria-label", "Colour theme: " + mode + ". Switch theme.");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", r === "dark" ? "#08090f" : "#f5f6fb");
+  }
+  el.themeBtn.addEventListener("click", function () {
+    mode = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
+    applyTheme();
+  });
+  if (mq && mq.addEventListener) {
+    mq.addEventListener("change", function () { if (mode === "auto") applyTheme(); });
+  } else if (mq && mq.addListener) {
+    mq.addListener(function () { if (mode === "auto") applyTheme(); });
+  }
+  applyTheme();
+
+  /* ---------------- shareable link (optional, silent if blocked) ---------------- */
+  function loadFromUrl() {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      var p = parseFloat(q.get("p")), s = parseInt(q.get("s"), 10), t = parseFloat(q.get("t"));
+      if (isFinite(p) && p > 0) setPrice(p, false);
+      if (isFinite(s) && s >= 0) setUnits(s, false);
+      if (isFinite(t) && t >= 0) setTarget(t, false);
+    } catch (err) { /* no query string support: defaults are fine */ }
+  }
+
+  var urlTimer = null;
+  function syncUrl() {
+    if (urlTimer) clearTimeout(urlTimer);
+    urlTimer = setTimeout(function () {
+      try {
+        var q = "?p=" + state.price + "&s=" + state.units + "&t=" + state.target;
+        window.history.replaceState(null, "", q + window.location.hash);
+      } catch (err) { /* file:// or blocked history: ignore */ }
+    }, 500);
+  }
+  ["input"].forEach(function (evt) {
+    el.price.addEventListener(evt, syncUrl);
+    el.units.addEventListener(evt, syncUrl);
+    el.target.addEventListener(evt, syncUrl);
+  });
+  el.priceRange.addEventListener("input", syncUrl);
+  el.unitsRange.addEventListener("input", syncUrl);
+  el.targetRange.addEventListener("input", syncUrl);
+
+  /* ---------------- go ---------------- */
+  loadFromUrl();
+  render();
+})();
+</script>
+</body>
+</html>

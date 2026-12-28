@@ -16,20 +16,15 @@ Zero cost to host: one static HTML file, no CDN, no fonts, no analytics, no back
 | `preview-dark.png` | Dark-theme screenshot (1280 px wide) |
 | `verify.py` | Headless Playwright check: console errors, number accuracy, layout |
 
-## Before launch: two links to swap
+## CTA links
 
-The bottom CTA uses placeholder anchors on purpose:
+The bottom CTA links:
 
-```html
-<a class="btn btn-primary" href="#gumroad-product-url" ...>
-<a class="btn btn-ghost"   href="#bmac-url" ...>
-```
-
-Replace them with the real Gumroad product URL and Buy Me a Coffee page when they exist:
+- **Gumroad** — live: `https://lovelife058.gumroad.com/l/2027-budget-savings-tracker`
+- **Buy Me a Coffee** — still the placeholder `#bmac-url`; swap it when the page exists:
 
 ```html
-<a class="btn btn-primary" href="https://yourname.gumroad.com/l/budget2027" ...>
-<a class="btn btn-ghost"   href="https://buymeacoffee.com/yourname" ...>
+<a class="btn btn-ghost" href="https://buymeacoffee.com/yourname" ...>
 ```
 
 Nothing else has to change. The page works as a tool before the product is live.
@@ -58,8 +53,8 @@ To update the live tool, push to `main` of that repo; Pages redeploys in about a
 
 ## Still to do before promoting
 
-- Swap the two placeholder CTA links (`#gumroad-product-url`, `#bmac-url`) for the real
-  Gumroad product URL and Buy Me a Coffee page once they exist.
+- Swap the remaining Buy Me a Coffee placeholder CTA link (`#bmac-url`) for the real
+  page once it exists.
 - Re-check each platform's published fee rates (the `PLATFORMS` array) before driving traffic.
 
 ## Re-running the check
